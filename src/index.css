@@ -1,0 +1,57 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+@import "tailwindcss";
+
+html {
+  scroll-behavior: smooth;
+}
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --color-brand: #2563eb; /* Blue accent as requested */
+  --color-brand-dark: #1d4ed8;
+  --color-slate-950: #000000;
+  --color-slate-900: #0f172a;
+  --color-slate-800: #1e293b;
+}
+
+@layer utilities {
+  .animate-infinite-scroll {
+    animation: infinite-scroll 25s linear infinite;
+  }
+  .bg-grid-dark {
+    background-image: radial-gradient(circle at 1px 1px, #1e293b 1px, transparent 0);
+    background-size: 40px 40px;
+  }
+  .glow-card:hover {
+    background-image: radial-gradient(circle at 20% 30%, rgba(37, 99, 235, 0.1), transparent 70%);
+  }
+  
+  .btn-shine {
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-shine::after {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -60%;
+    width: 20%;
+    height: 200%;
+    background: rgba(255, 255, 255, 0.2);
+    transform: rotate(30deg);
+    transition: all 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+  }
+  .btn-shine:hover::after {
+    left: 120%;
+  }
+
+  .neon-icon-glow:hover {
+    box-shadow: 0 0 25px #2563eb;
+  }
+}
+
+@keyframes infinite-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
